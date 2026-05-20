@@ -172,7 +172,7 @@ var paymentTemplate = template.Must(template.New("payment").Parse(`<!doctype htm
   <main class="receipt">
     <section class="receipt-main">
       <img class="qr" src="{{.QRURL}}" alt="QR-код оплаты">
-      <div class="amount-row"><span>FUNPAY.COM<div class="method">{{.Method}}</div></span><span>{{.Amount}} р.</span></div>
+      <div class="amount-row"><span><div class="method">{{.Method}}</div></span><span>{{.Amount}} р.</span></div>
       <p class="hint">Запустите мобильное приложение вашего банка, отсканируйте QR-код и подтвердите платёж.</p>
     </section>
     <footer class="receipt-footer">
