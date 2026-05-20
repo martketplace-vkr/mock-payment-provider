@@ -1,0 +1,30 @@
+serviceName: mock-payment-provider
+namespace: martketplace-vkr
+
+replicas: 1
+
+containerPort: 8000
+
+service:
+  type: ClusterIP
+  port: 8000
+
+resources:
+  requests:
+    cpu: 25m
+    memory: 32Mi
+  limits:
+    cpu: 50m
+    memory: 64Mi
+
+ingress:
+  enabled: true
+  host: payment-marketplace.vitalmeuble.online
+  port: 8000
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+  tls:
+    - hosts:
+        - payment-marketplace.vitalmeuble.online
+      secretName: payment-marketplace-vitalmeuble-tls
+
